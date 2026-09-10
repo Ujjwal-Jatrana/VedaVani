@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-deva: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", Georgia, serif;
+
+  --color-paper: #faf7f0;
+  --color-cream: #f3ecdd;
+  --color-ink: #2b2118;
+  --color-muted: #7a6c5d;
+  --color-saffron: #b45309;
+  --color-saffron-deep: #92400e;
+  --color-gold: #d97706;
+}
+
+:root {
+  --aurora-bg: #faf7f0;
+  --aurora-fg: #2b2118;
+  --aurora-color1: rgba(217, 119, 6, 0.16);
+  --aurora-color2: rgba(190, 60, 60, 0.12);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #fde9c8;
+}
+
+/* thin elegant scrollbar */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d8c9ae;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Rishi typing indicator — three messaging dots */
+.typing-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 2px;
+}
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #b45309;
+  display: inline-block;
+  animation: typing-blink 1.2s infinite;
+}
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-blink {
+  0%, 60%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Vedic verse numerals & drop styling */
+.verse-num {
+  font-variant-numeric: tabular-nums;
+}
